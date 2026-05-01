@@ -2,6 +2,31 @@
 
 Aplicación Spring Boot + Maven que separa el lado de comando y el lado de consulta para gestionar productos de inventario.
 
+## Arquitectura CQRS
+
+```mermaid
+flowchart LR
+	U[Postman] --> C[ProductoController]
+	C --> CH[Command Handlers]
+	C --> QH[Query Handlers]
+	CH --> W[(Write Repository / JPA)]
+	QH --> R[(Read Repository)]
+	W --> D[(H2 Database)]
+	R --> D
+	CH --> DOM[Dominio: Producto]
+	QH --> VIEW[Modelo de lectura: ProductoView]
+```
+
+El lado de comando modifica el estado mediante el dominio y el repositorio de escritura. El lado de consulta solo proyecta datos hacia un modelo de lectura optimizado para presentación.
+
+## Ejecución
+
+```bash
+mvn spring-boot:run
+```
+
+La API queda disponible en `http://localhost:8080`.
+
 ## Requerimientos cubiertos
 
 - Separación explícita entre `command` y `query`.
